@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sou Seleto</title>
+  <link rel="stylesheet" href="inicio.css">
+  <script src="index.js"></script>
+</head>
+<body>
+
+  <div class="linha">
+    <img class="seleto" src="projeto_SouSeleto.png" alt="Logo Seleto" />
+    <p class="testep" onclick="drop1()">PROJETO SOCIAL</p>
+    <p class="testep" onclick="drop2()">SOBRE NÓS</p>
+    <p class="testep" onclick="drop3()">COMO PARTICIPAR</p>
+  </div>
+
+  <div class="carousel">
+    <div id="dropd1">
+  <div class="drop-content">
+    <button class="drop-fechar" onclick="fechadrop1()">X</button>
+    <div class="drop-left">
+      <img src="SeletoProjeto1.jpg" alt="Imagem Drop1" />
+    </div>
+    <div class="drop-right">
+      <h2>PROJETO SOCIAL</h2>
+      <p>Descrição breve do projeto social, explicando missão, visão e atividades realizadas.</p>
+    </div>
+  </div>
+</div>
+
+    <div id="dropd2">
+  <div class="drop-content">
+    <button class="drop-fechar" onclick="fechadrop2()">X</button>
+    <div class="drop-left">
+      <img src="SeletoTimeJunto.jpg" alt="Imagem Drop1" />
+    </div>
+    <div class="drop-right">
+      <h2>SOBRE NÓS</h2>
+      <p>Descrição breve do projeto social, explicando missão, visão e atividades realizadas.</p>
+    </div>
+  </div>
+</div>
+
+    <div id="dropd3">
+  <div class="drop-content">
+    <button class="drop-fechar" onclick="fechadrop3()">X</button>
+    <div class="drop-left">
+      <img src="SeletoTimeGeralJunto.jpg" alt="Imagem Drop3" />
+    </div>
+    <div class="drop-right">
+      <h2>COMO PARTICIPAR</h2>
+      <p>Descrição breve do projeto social, explicando missão, visão e atividades realizadas.</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+    <button class="nav prev" onclick="prevSlide()">&#10094;</button>
+
+    <div class="slides">
+      <img src="SeletoTime.jpeg" class="slide active" alt="Slide 1" height="50">
+      <img src="SeletoTime2.jpeg" class="slide" alt="Slide 2">
+      <img src="SeletoTime3.jpeg" class="slide" alt="Slide 3">
+    </div>
+
+    <button class="nav next" onclick="nextSlide()">&#10095;</button>
+  </div>
+
+  <div class="baixo">
+    <div class="rodape">
+      <p><a href="https://www.google.com/maps/place/Escola+Oficial+do+Seleto/data=!4m2!3m1!1s0x0:0x2b137b165450d3f4?sa=X&ved=1t:2428&ictx=111">ENDEREÇO</a></p>
+      <p><a href="#" onclick="abrirPopup()">CONTATO</a></p>
+      <p><a href="https://instagram.com/seleto_oficial_">INSTAGRAM</a></p>
+    </div>
+  </div>
+
+  <!-- POPUP DE CONTATO -->
+  <div id="popupContato" class="popup">
+    <div class="popup-content">
+      <h2>📞 CONTATO</h2>
+      <center>
+      <p><strong>Telefone:</strong> (47) 99932-0201</p>
+      <p><strong>Email:</strong> Seletooficial@gmail.com</p>
+        </center>
+      <button onclick="fecharPopup()">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) slide.classList.add("active");
+      });
+    }
+
+    function nextSlide() {
+      slideIndex = (slideIndex + 1) % slides.length;
+      showSlide(slideIndex);
+    }
+
+    function prevSlide() {
+      slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+      showSlide(slideIndex);
+    }
+
+    setInterval(nextSlide, 5000);
+    showSlide(slideIndex);
+
+    function fechadrop() {
+      window.close(); // ainda é do drop1
+    }
+
+    // Funções do POPUP CONTATO
+    function abrirPopup() {
+      document.getElementById("popupContato").style.display = "flex";
+    }
+
+    function fecharPopup() {
+      document.getElementById("popupContato").style.display = "none";
+    }
+  </script>
+</body>
+</html>

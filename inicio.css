@@ -1,0 +1,286 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOPO */
+.linha {
+  display: flex;
+  height: 120px;
+  width: 100%;
+  background-image: linear-gradient(to bottom, black 50%, #159F53 20%);
+  box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.1);
+}
+
+.seleto {
+  height: 120px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* CARROSSEL */
+.carousel {
+  flex: 1; /* ocupa o espaço entre linha e baixo */
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slides {
+  display: flex;
+  margin-top: 90px;
+  width: 100%;
+  height: 700px;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  background-color: rgba(0,0,0,0.4);
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 10px 15px;
+  z-index: 100;
+}
+
+.nav.prev {
+  left: 10px;
+}
+
+.nav.next {
+  right: 10px;
+}
+
+
+.baixo {
+  background-color: #159F53;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.rodape {
+  color: white;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.rodape a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.rodape a:hover {
+  text-decoration: underline;
+}
+
+.testep{
+  color: white;
+  display: flex;
+  align-items: end;
+  padding: 20px;
+  font-weight: bold;
+}
+
+/* DROP1 ATUALIZADO - ocupa o espaço do carrossel */
+#dropd1 {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;          /* mesma largura do carrossel */
+  height: 100%;         /* mesma altura do carrossel */
+  background: white;    /* mantém fundo branco */
+  z-index: 10;          /* acima do carrossel */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+#dropd1 .drop-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+#dropd2 {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;          /* mesma largura do carrossel */
+  height: 100%;         /* mesma altura do carrossel */
+  background: white;    /* mantém fundo branco */
+  z-index: 10;          /* acima do carrossel */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+#dropd2 .drop-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+#dropd3 {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;          /* mesma largura do carrossel */
+  height: 100%;         /* mesma altura do carrossel */
+  background: white;    /* mantém fundo branco */
+  z-index: 10;          /* acima do carrossel */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+#dropd3 .drop-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.drop-left img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.drop-right {
+  width: 50%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.drop-right h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.drop-right p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Botão fechar */
+.drop-fechar {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #159F53;
+  border: none;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.drop-fechar:hover {
+  background: red;
+  color: black;
+}
+
+/* POPUP CONTATO */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: linear-gradient(135deg, #159F53, #000);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  width: 350px;
+  max-width: 90%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.popup-content h2 {
+  margin-bottom: 15px;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+}
+
+.popup-content button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #1db954;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup-content button:hover {
+  background: red;
+  color: black;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
